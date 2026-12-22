@@ -2,31 +2,31 @@
 #include <stdio.h>
 #include "queens.h"
 
+
+
 int main(int argc, char *argv[])
 {
-    int size, amount_of_ways;
+    int size, amount_of_ways, type;
     amount_of_ways = 0;
-    printf("Введите число k - размерность шахматной доски и количество ферзей на ней");
-    scanf("%d", &size);
+    printf("Input *k* value - it is size of table and amount of queens on it \nInput *type* value(1-matrix, 2-kostyuk) \n");
+    scanf("%d %d", &size, &type);
+    if (size > 0 && ((type<=1) && (type>=0))) {
+        if (type == 1) {
+            int *mas = (int*)malloc(sizeof(int)*size*size);
 
-    int *mas = (int*)malloc(sizeof(int)*size);
+            CreateLinearMatrix(mas, size, size);
 
-    for (int m=0; m<size; m++) {
-        for (int n=0; n<size; n++) {
-            mas[m+n] = 1;
-            int current_placed_queens = 0;
-            for (int amount = 0; amount<(size-1); amount++) {
-                TryToPlaceQueen(mas, size, size);
-            }
-            for (int current_queens=0; current_queens<size*size; current_queens++) {
-                current_placed_queens = current_placed_queens + mas[current_queens];
-            }
-            if (current_placed_queens == size) {
-                amount_of_ways = amount_of_ways+1;
+            TryToPlaceQueen(mas, size, size, 0, &amount_of_ways);
+
+            free(mas);
+        } else {
+            if (type == 2) {
+                amount_of_ways = SolveQueens(size);
             }
         }
+        printf("%d\n", amount_of_ways);
+    } else {
+        printf("Check Your inputted values and try again!");
     }
-
-    printf("%d", amount_of_ways);
     return 0;
 }
